@@ -16,7 +16,13 @@
 #else
 #pragma config FOSC = XT
 #endif
-#pragma config WDTE = OFF, PWRTE = ON, CP = OFF, BOREN = ON
+// Brown-out reset trips at about 4.0 V, so it must be off for a 3.3 V supply
+#if (CHB_VDD_3V3)
+#pragma config BOREN = OFF
+#else
+#pragma config BOREN = ON
+#endif
+#pragma config WDTE = OFF, PWRTE = ON, CP = OFF
 #pragma config LVP = OFF, CPD = OFF, WRT = OFF, DEBUG = OFF
 
 #define NODE_ADDR   3           // this node's short address

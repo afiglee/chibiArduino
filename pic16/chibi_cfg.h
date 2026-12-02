@@ -19,6 +19,26 @@
 
 /**************************************************************************/
 /*!
+    Supply voltage.
+
+        0   5 V: PIC16F877, crystal up to 20 MHz              (Default)
+        1   3.3 V: PIC16LF877, crystal up to 4 MHz. The radio connects
+            directly, with no level shifters. Brown-out reset must be off,
+            because its trip point (about 4.0 V) is above 3.3 V.
+
+    Set from the build with: make VDD=3V3 XTAL=4000000
+*/
+/**************************************************************************/
+#ifndef CHB_VDD_3V3
+    #define CHB_VDD_3V3     0
+#endif
+
+#if (CHB_VDD_3V3) && (_XTAL_FREQ > 4000000UL)
+    #error "3.3 V operation (PIC16LF877) is limited to a 4 MHz crystal: build with XTAL=4000000"
+#endif
+
+/**************************************************************************/
+/*!
     Pins connecting the PIC16F877 to the MRF24J40MA.
 
     Fixed by the MSSP (SPI) hardware:
