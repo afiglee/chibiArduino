@@ -101,7 +101,7 @@ static void chb_cmd_parse(char *cmd)
     do
     {
         argv[++i] = strtok(NULL, " ");
-    } while ((i < 30) && (argv[i] != NULL));
+    } while ((i < 29) && (argv[i] != NULL));
     
     // save off the number of arguments for the particular command.
     argc = i;
@@ -207,7 +207,7 @@ void chb_cmd_init(uint32_t speed)
     at the setup() portion of the sketch. 
 */
 /**************************************************************************/
-void chb_cmd_add(char *name, void (*func)(int argc, char **argv))
+void chb_cmd_add(const char *name, void (*func)(int argc, char **argv))
 {
     // alloc memory for command struct
     cmd_tbl = (cmd_t *)malloc(sizeof(cmd_t));

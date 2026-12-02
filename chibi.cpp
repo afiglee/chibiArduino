@@ -48,7 +48,7 @@
 #include "src/chb_buf.c"
 #include "src/chb_spi.c"
 #include "src/chb_eeprom.c"
-//#include "src/chb_cmd.c"
+#include "src/chb_cmd.c"
 
 #if (MRF24J40MA == 1)
     // Microchip MRF24J40: driver includes its own interrupt handler.
@@ -259,12 +259,10 @@ uint8_t chibiGetChannel()
     Initialize the command line interface
 */
 /**************************************************************************/
-/*
 void chibiCmdInit(uint32_t speed)
 {
     chb_cmd_init(speed);
 }
-*/
 
 /**************************************************************************/
 /*!
@@ -274,25 +272,20 @@ void chibiCmdInit(uint32_t speed)
     in the command table.
 */
 /**************************************************************************/
-/*
 void chibiCmdPoll()
 {
     chb_cmd_poll();
 }
-*/
 
 /**************************************************************************/
 /*!
     Add a command to the command table in the command line interface.
 */
 /**************************************************************************/
-/*
-void chibiCmdAdd(char *name, void (*func)(int argc, char **argv))
+void chibiCmdAdd(const char *name, void (*func)(int argc, char **argv))
 {
     chb_cmd_add(name, func);
-
 }
-*/
 
 /**************************************************************************/
 /*!
@@ -301,11 +294,10 @@ void chibiCmdAdd(char *name, void (*func)(int argc, char **argv))
     the base that it should use for the conversion (ie: decimal = 10, hexadecimal = 16).
 */
 /**************************************************************************/
-/*uint32_t chibiCmdStr2Num(char *str, uint8_t base)
+uint32_t chibiCmdStr2Num(char *str, uint8_t base)
 {
     return chb_cmd_str2num(str, base);
 }
-*/
 
 /**************************************************************************/
 /*!
