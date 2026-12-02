@@ -46,10 +46,16 @@
 // they're in the one file.
 #include "src/chb.c"
 #include "src/chb_buf.c"
-#include "src/chb_drvr.c"
 #include "src/chb_spi.c"
 #include "src/chb_eeprom.c"
 //#include "src/chb_cmd.c"
+
+#if (MRF24J40MA == 1)
+    // Microchip MRF24J40: driver includes its own interrupt handler.
+    // Hardware AES is an AT86RF231/212 feature, so chb_aes.c is not used.
+    #include "src/chb_drvr_mrf24j40.c"
+#else
+#include "src/chb_drvr.c"
 #include "src/chb_aes.c"
 
 #if (ILLUMINADO_ATMEGA4808 == 1)
@@ -61,6 +67,7 @@
        #include "src/chb_rx_int.c"
     #endif    
 #endif
+#endif // MRF24J40MA
 
 // used to store info about received data
 static chb_rx_data_t rx_data;
@@ -307,7 +314,13 @@ void chibiCmdAdd(char *name, void (*func)(int argc, char **argv))
 /**************************************************************************/
 void chibiAesInit(uint8_t *key)
 {
+#if (MRF24J40MA == 1)
+    // no hardware AES on the MRF24J40
+    (void)key;
+    chb_print_P(chb_err_not_supported);
+#else
     chb_aes_init(key);
+#endif
 }
 
 /**************************************************************************/
@@ -317,7 +330,12 @@ void chibiAesInit(uint8_t *key)
 /**************************************************************************/
 uint8_t chibiAesEncrypt(uint8_t len, uint8_t *plaintext, uint8_t *ciphertext)
 {
+#if (MRF24J40MA == 1)
+    (void)len; (void)plaintext; (void)ciphertext;
+    return 1;   // error: not supported
+#else
     return chb_aes_encrypt(AES_ECB, len, plaintext, ciphertext);
+#endif
 }
 
 /**************************************************************************/
@@ -327,7 +345,12 @@ uint8_t chibiAesEncrypt(uint8_t len, uint8_t *plaintext, uint8_t *ciphertext)
 /**************************************************************************/
 uint8_t chibiAesDecrypt(uint8_t len, uint8_t *plaintext, uint8_t *ciphertext)
 {
+#if (MRF24J40MA == 1)
+    (void)len; (void)plaintext; (void)ciphertext;
+    return 1;   // error: not supported
+#else
     return chb_aes_decrypt(AES_ECB, len, plaintext, ciphertext);
+#endif
 }
 
 /**************************************************************************/
@@ -400,7 +423,12 @@ void chibiSetRetries(uint8_t retries)
 /**************************************************************************/
 void chibiAesTest(uint8_t *key)
 {
+#if (MRF24J40MA == 1)
+    (void)key;
+    chb_print_P(chb_err_not_supported);
+#else
     chb_aes_test(key);
+#endif
 }
 
 #if ((FREAKDUINO_LONG_RANGE == 1) || (SABOTEN == 1) || (ARASHI_ENET_GATEWAY_LR == 1) || (FREAKDUINO1284PLR == 1) || (FREAKUSB1284PLR == 1)) 

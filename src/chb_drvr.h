@@ -34,6 +34,14 @@
 #ifndef CHIBI_DRVR_H
 #define CHIBI_DRVR_H
 
+#include "chibiUsrCfg.h"
+
+#if (MRF24J40MA == 1)
+    // Microchip MRF24J40 radio
+    #include "chb_drvr_mrf24j40.h"
+#else
+    // Atmel AT86RF2xx radios
+
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include "chibiUsrCfg.h"
@@ -307,5 +315,7 @@ U8 chb_tx(U8 *hdr, U8 *data, U8 len);
     void chb_high_gain_mode_enable();
     void chb_high_gain_mode_disable();
 #endif
+
+#endif // MRF24J40MA
 
 #endif

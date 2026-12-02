@@ -45,6 +45,20 @@
 
 /**************************************************************************/
 /*!
+    Select the radio transceiver.
+
+        1   Microchip MRF24J40 (MRF24J40MA module)      (Default)
+        0   Atmel AT86RF230 / AT86RF231 / AT86RF212
+
+    Override from the build, e.g. -DMRF24J40MA=0 to use an Atmel radio.
+*/
+/**************************************************************************/
+#ifndef MRF24J40MA
+    #define MRF24J40MA  1
+#endif
+
+/**************************************************************************/
+/*!
     Specify the board type
 */
 /**************************************************************************/
@@ -409,6 +423,29 @@
 /**************************************************************************/
 #define CHB_2_4GHZ_TX_PWR  0x0
 #define CHB_900MHZ_TX_PWR  0xE1
+
+/**************************************************************************/
+/*!
+    MRF24J40 transmit power, written to the RFCON3 register.
+    Bits 7:6 large scale (0 = 0 dB, 1 = -10 dB, 2 = -20 dB, 3 = -30 dB),
+    bits 5:3 small scale (0 = 0 dB ... 7 = -6.3 dB).
+
+        HEX; Default: 0x00 (0 dBm, maximum)
+*/
+/**************************************************************************/
+#define CHB_MRF_TX_PWR  0x00
+
+/**************************************************************************/
+/*!
+    MRF24J40 RESET pin (active low). By default it uses the pin that drives
+    SLP_TR on the Atmel radios, so the same board wiring position is used.
+*/
+/**************************************************************************/
+#if (MRF24J40MA == 1)
+    #define CHB_MRF_RESET_PORT  CHB_SLPTR_PORT
+    #define CHB_MRF_RESET_DDIR  CHB_SLPTR_DDIR
+    #define CHB_MRF_RESET_PIN   CHB_SLPTR_PIN
+#endif
 
 /**************************************************************************/
 /*!
