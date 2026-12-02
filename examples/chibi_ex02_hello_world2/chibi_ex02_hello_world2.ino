@@ -23,7 +23,7 @@ void loop()
   // if any data is received, then print it to the terminal
   if (chibiDataRcvd() == true)
   {
-    byte buf[CHB_MAX_PAYLOAD];  // store the received data in here
+    byte buf[CHB_RX_BUF_SZ];  // store the received data in here
     
     chibiGetData(buf);
     

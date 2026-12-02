@@ -44,7 +44,7 @@ void loop()
   if (chibiDataRcvd() == true)
   { 
     int len, rssi, src_addr;
-    byte buf[100];  // this is where we store the received data
+    byte buf[CHB_RX_BUF_SZ];  // this is where we store the received data
     
     // retrieve the data and the signal strength
     len = chibiGetData(buf);

@@ -7,7 +7,7 @@ device. Its basically just to show how to change the channel.
 #include <chibi.h>
 
 byte msg[] = "Hello World";
-byte buf[CHB_MAX_PAYLOAD];
+byte buf[CHB_RX_BUF_SZ];
 
 void setup()
 {

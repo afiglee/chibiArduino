@@ -45,7 +45,7 @@ void loop()  {
   
   if (chibiDataRcvd())
   {
-    byte val, buf[CHB_MAX_PAYLOAD];
+    byte val, buf[CHB_RX_BUF_SZ];
     chibiGetData(buf); 
     
     // Its assumed that the data will be in the first byte of the data

@@ -123,7 +123,7 @@ void button_handler()
 /**************************************************************************/
 void command_handler()
 {
-   byte cmd, buf[CHB_MAX_PAYLOAD];
+   byte cmd, buf[CHB_RX_BUF_SZ];
   
   // check to see if any new data has been received. if so, then we need to handle it.
   if (chibiDataRcvd())

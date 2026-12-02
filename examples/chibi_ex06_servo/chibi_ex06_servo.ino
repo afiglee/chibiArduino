@@ -51,7 +51,7 @@ void loop()
   
   if (chibiDataRcvd())
   {
-    byte len, pos, buf[CHB_MAX_PAYLOAD];
+    byte len, pos, buf[CHB_RX_BUF_SZ];
     len = chibiGetData(buf); 
     
     // discard data if length = 0. that means its a duplicate packet

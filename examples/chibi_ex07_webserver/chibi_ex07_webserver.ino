@@ -71,7 +71,7 @@ Server server(80);
 static int prev;
 
 // These are for the chibi stack. 
-byte buf[CHB_MAX_PAYLOAD];  // hold the received data
+byte buf[CHB_RX_BUF_SZ];  // hold the received data
 byte len;                   // hold the length of the received data
 byte rssi;                  // the signal strength of the received data
 

@@ -149,7 +149,7 @@ void loop()
   if (chibiDataRcvd() == true)
   {  
     int len;
-    byte buf[CHB_MAX_PAYLOAD]; 
+    byte buf[CHB_RX_BUF_SZ]; 
     
     // send the raw data out the serial port in binary format
     len = chibiGetData(buf);

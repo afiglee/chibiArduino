@@ -52,6 +52,12 @@
 
 #define BROADCAST_ADDR 0xFFFF
 
+// Size of the buffer to pass to chibiGetData(). chibiGetData() first copies
+// the whole received frame (length byte + header + payload + FCS, up to 128
+// bytes) into the buffer, then moves the payload to the front, so the buffer
+// must hold a full frame, not just CHB_MAX_PAYLOAD bytes.
+#define CHB_RX_BUF_SZ  128
+
 void chibiInit();
 void chibiSetShortAddr(uint16_t addr);
 uint16_t chibiGetShortAddr();
