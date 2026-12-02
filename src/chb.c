@@ -139,27 +139,29 @@ U8 chb_write(U16 addr, U8 *data, U8 len)
         // send data to chip
         status = chb_tx(hdr, data, frm_len);
 
+        // update the transmit statistics for every frame, successful or not
+        switch (status)
+        {
+        case CHB_SUCCESS:
+            // fall through
+        case CHB_SUCCESS_DATA_PENDING:
+            pcb.txd_success++;
+            break;
+
+        case CHB_NO_ACK:
+            pcb.txd_noack++;
+            break;
+
+        case CHB_CHANNEL_ACCESS_FAILURE:
+            pcb.txd_channel_fail++;
+            break;
+
+        default:
+            break;
+        }
+
         if (status != CHB_SUCCESS)
         {
-            switch (status)
-            {
-            case RADIO_SUCCESS:
-                // fall through
-            case CHB_SUCCESS_DATA_PENDING:
-                pcb.txd_success++;
-                break;
-
-            case CHB_NO_ACK:
-                pcb.txd_noack++;
-                break;
-
-            case CHB_CHANNEL_ACCESS_FAILURE:
-                pcb.txd_channel_fail++;
-                break;
-
-            default:
-                break;
-            }
             return status;
         }
 
